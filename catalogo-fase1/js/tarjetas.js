@@ -10,5 +10,27 @@
  */
 function pintarTarjetas(lista) {
   const contenedor = document.getElementById("catalogo");
-  // ...
+  const articulo = document.createElement("article");
+
+  const id = document.createElement("p");
+  const nombre = document.createElement("h3");
+  const director = document.createElement("p");
+  const anio_estreno = document.createElement("p");
+  const categoria = document.createElement("p");
+  const actores = document.createElement("p");
+  const portada = document.createElement("img");
+  const descripcion = document.createElement("p");
+
+  for (let i = 0; i < catalogo.length; i++) {
+    id.textContent = catalogo[i].id;
+    nombre.textContent = catalogo[i].nombre;
+    director.textContent = catalogo[i].director;
+    anio_estreno.textContent = catalogo[i].anio_estreno;
+    categoria.textContent = catalogo[i].categoria;
+    actores.textContent = catalogo[i].actores;
+    portada;
+    descripcion.textContent = catalogo[i].descripcion;
+  }
+
+  document.body.append(portada, nombre, categoria, anio_estreno, director, actores, descripcion, id);
 }
