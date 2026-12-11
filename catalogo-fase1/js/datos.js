@@ -11,6 +11,6 @@ const catalogo = [
     categoria: "",
     actores: [],
     portada: "",
-    descripcion: "",
+    descripcion: ""
   },
 ];
