@@ -1,36 +1,37 @@
-// A: Tarjetas
-//
-// Acuerdo con B y C: cada tarjeta es un elemento con la clase "tarjeta"
-// y con data-id, data-nombre, data-categoria y data-valor.
-
-/**
- * Vacía #catalogo y crea una tarjeta por cada elemento de la lista
- * (createElement, textContent, dataset). Después llama a actualizarContador().
- * @param {Array} lista - elementos del catálogo
- */
 function pintarTarjetas(lista) {
   const contenedor = document.getElementById("catalogo");
-  const articulo = document.createElement("article");
+  contenedor.innerHTML = "";
 
-  const id = document.createElement("p");
-  const nombre = document.createElement("h3");
-  const director = document.createElement("p");
-  const anio_estreno = document.createElement("p");
-  const categoria = document.createElement("p");
-  const actores = document.createElement("p");
-  const portada = document.createElement("img");
-  const descripcion = document.createElement("p");
+  lista.forEach(function(pelicula) {
+    const tarjeta = document.createElement("article");
+    tarjeta.classList.add("tarjeta");
+    tarjeta.dataset.id = pelicula.id;
+    tarjeta.dataset.nombre = pelicula.nombre;
+    tarjeta.dataset.categoria = pelicula.categoria;
 
-  for (let i = 0; i < catalogo.length; i++) {
-    id.textContent = catalogo[i].id;
-    nombre.textContent = catalogo[i].nombre;
-    director.textContent = catalogo[i].director;
-    anio_estreno.textContent = catalogo[i].anio_estreno;
-    categoria.textContent = catalogo[i].categoria;
-    actores.textContent = catalogo[i].actores;
-    portada;
-    descripcion.textContent = catalogo[i].descripcion;
-  }
+    const nombre = document.createElement("h3");
+    nombre.textContent = pelicula.nombre;
 
-  document.body.append(portada, nombre, categoria, anio_estreno, director, actores, descripcion, id);
+    const director = document.createElement("p");
+    director.textContent = pelicula.director;
+
+    const anio = document.createElement("p");
+    anio.textContent = pelicula.anio_estreno;
+
+    const categoria = document.createElement("p");
+    categoria.textContent = pelicula.categoria;
+
+    const actores = document.createElement("p");
+    actores.textContent = pelicula.actores; 
+
+    const portada = document.createElement("img");
+    portada.src = pelicula.portada; 
+    portada.alt = "Portada de " + pelicula.nombre;
+
+    const descripcion = document.createElement("p");
+    descripcion.textContent = pelicula.descripcion;
+
+    tarjeta.append(portada, nombre, director, anio, categoria, actores, descripcion);
+    contenedor.append(tarjeta);
+  });
 }
