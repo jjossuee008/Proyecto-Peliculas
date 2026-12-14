@@ -42,5 +42,22 @@ function crearFiltros() {
 
     contenedor.append(boton);
   });
+  const botonTodos = document.createElement("button");
+  botonTodos.classList.add("boton-filtro", "activo"); // empieza marcado
+  botonTodos.textContent = "Todos";
+  
+  botonTodos.addEventListener("click", function() {
+    document.querySelectorAll(".boton-filtro").forEach(function(bot) {
+      bot.classList.remove("activo");
+    });
+  
+    document.querySelectorAll(".tarjeta").forEach(function(t) {
+      t.classList.remove("oculto");
+    });
+  
+    botonTodos.classList.add("activo");
+  });
+
+contenedor.append(botonTodos);
   actualizarContador();
 }
