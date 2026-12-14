@@ -33,5 +33,6 @@ function pintarTarjetas(lista) {
 
     tarjeta.append(portada, nombre, director, anio, categoria, actores, descripcion);
     contenedor.append(tarjeta);
+    document.getElementById("contador").textContent++;
   });
 }
