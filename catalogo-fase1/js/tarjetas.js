@@ -18,6 +18,7 @@ function pintarTarjetas(lista) {
     tarjeta.dataset.id = pelicula.id;
     tarjeta.dataset.nombre = pelicula.nombre;
     tarjeta.dataset.categoria = pelicula.categoria;
+    tarjeta.dataset.valor = pelicula.anio;
 
     const nombre = document.createElement("h3");
     nombre.textContent = pelicula.nombre;
@@ -34,14 +35,14 @@ function pintarTarjetas(lista) {
     const actores = document.createElement("p");
     actores.textContent = pelicula.actores; 
 
-    const portada = document.createElement("img");
-    portada.src = "../" + pelicula.portada; 
-    portada.alt = "Portada de " + pelicula.nombre;
+    const imagen = document.createElement("img");
+    imagen.src = "../" + pelicula.imagen; 
+    imagen.alt = "Portada de " + pelicula.nombre;
 
     const descripcion = document.createElement("p");
     descripcion.textContent = pelicula.descripcion;
 
-    tarjeta.append(portada, nombre, director, anio, categoria, actores, descripcion);
+    tarjeta.append(imagen, nombre, director, anio, categoria, actores, descripcion);
     contenedor.append(tarjeta);
     actualizarContador();
   });
