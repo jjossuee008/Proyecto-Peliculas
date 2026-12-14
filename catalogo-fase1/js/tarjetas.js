@@ -28,9 +28,9 @@ function pintarTarjetas(lista) {
     anio_estreno.textContent = catalogo[i].anio_estreno;
     categoria.textContent = catalogo[i].categoria;
     actores.textContent = catalogo[i].actores;
-    portada;
-    descripcion.textContent = catalogo[i].descripcion;
+    portada.setAttribute("src");
+    descripcion.textContent = "Descripción: " + catalogo[i].descripcion;
+    articulo.append(portada, nombre, categoria, anio_estreno, director, actores, descripcion, id);
   }
-
-  document.body.append(portada, nombre, categoria, anio_estreno, director, actores, descripcion, id);
+  contenedor.append(articulo);
 }
