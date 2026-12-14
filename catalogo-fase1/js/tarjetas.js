@@ -25,7 +25,7 @@ function pintarTarjetas(lista) {
     actores.textContent = pelicula.actores; 
 
     const portada = document.createElement("img");
-    portada.src = pelicula.portada; 
+    portada.src = "../" + pelicula.portada; 
     portada.alt = "Portada de " + pelicula.nombre;
 
     const descripcion = document.createElement("p");
