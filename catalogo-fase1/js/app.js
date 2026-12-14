@@ -12,8 +12,9 @@ function actualizarContador() {
   document.getElementById("contador").textContent = visibles;
 }
 
-// Inicio
-pintarTarjetas(catalogo); // A
-crearFiltros();           // B
-prepararOrden();          // C
-prepararDetalle();        // C
+document.addEventListener("DOMContentLoaded", function(){
+  pintarTarjetas(catalogo); // A
+  crearFiltros();           // B
+  prepararOrden();          // C
+  prepararDetalle();        // C
+})
