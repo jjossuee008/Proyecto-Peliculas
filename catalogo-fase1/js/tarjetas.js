@@ -28,7 +28,7 @@ function pintarTarjetas(lista) {
     articulo.classList.add("tarjeta");
     articulo.id = pelicula.id;
     articulo.setAttribute("name", pelicula.nombre);
-    articulo.setAttribute("category", pelicula.categoria);
+    articulo.setAttribute("categoria", pelicula.categoria);
 
     portada.src = "../" + pelicula.portada;
     portada.alt = pelicula.nombre;
