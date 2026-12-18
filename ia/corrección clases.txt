@@ -1,0 +1,121 @@
+YO:
+corrige si cumple con el enunciado
+// A: Tarjetas
+//
+// Acuerdo con B y C: cada tarjeta es un elemento con la clase "tarjeta"
+// y con data-id, data-nombre, data-categoria y data-valor.
+
+/**
+ * Vacía #catalogo y crea una tarjeta por cada elemento de la lista
+ * (createElement, textContent, dataset). Después llama a actualizarContador().
+ * @param {Array} lista - elementos del catálogo
+ */
+function pintarTarjetas(lista) {
+  const contenedor = document.getElementById("catalogo");
+
+  contenedor.innerHTML = "";
+
+  for (let i = 0; i < lista.length; i++) {
+    const pelicula = lista[i];
+    const articulo = document.createElement("article");
+    const portada = document.createElement("img");
+    const nombre = document.createElement("h3");
+    const categoria = document.createElement("p");
+    const anio = document.createElement("p");
+    const director = document.createElement("p");
+    const actores = document.createElement("p");
+    const descripcion = document.createElement("p");
+
+    articulo.classList.add("tarjeta");
+    articulo.id = pelicula.id;
+    articulo.setAttribute("name", pelicula.nombre);
+    articulo.setAttribute("categoria", pelicula.categoria);
+
+    portada.src = "../" + pelicula.portada;
+    portada.alt = pelicula.nombre;
+
+    nombre.textContent = pelicula.nombre;
+
+    categoria.textContent = "Categoría: " + pelicula.categoria;
+
+    anio.textContent = "Año: " + pelicula.anio_estreno;
+
+    director.textContent = "Director: " + pelicula.director;
+
+    actores.textContent = "Actores: " + pelicula.actores.join(", ");
+
+    descripcion.textContent = "Descripción: " + pelicula.descripcion;
+
+    articulo.append(portada, nombre, categoria, anio, director, actores, descripcion);
+
+    contenedor.append(articulo);
+  }
+}
+
+IA:
+No cumple el enunciado. Estos son los problemas:
+Lo que pide el enunciado
+
+Cada tarjeta debe tener la clase "tarjeta"
+Debe tener los data attributes: data-id, data-nombre, data-categoria y data-valor
+Usar createElement, textContent y dataset
+Al final llamar a actualizarContador()
+
+Problemas en tu código
+
+
+
+RequisitoTu códigoEstadoClase "tarjeta"articulo.classList.add("tarjeta")✅data-idarticulo.id = pelicula.id❌ (es id, no data-id)data-nombresetAttribute("name", ...)❌data-categoriasetAttribute("categoria", ...)❌data-valorNo existe❌Usar datasetNo se usa❌Llamar a actualizarContador()No se llama❌
+Código corregido
+JavaScript/**
+ * Vacía #catalogo y crea una tarjeta por cada elemento de la lista
+ * (createElement, textContent, dataset). Después llama a actualizarContador().
+ * @param {Array} lista - elementos del catálogo
+ */
+function pintarTarjetas(lista) {
+  const contenedor = document.getElementById("catalogo");
+  contenedor.innerHTML = "";
+
+  for (let i = 0; i < lista.length; i++) {
+    const pelicula = lista[i];
+
+    const articulo = document.createElement("article");
+    const portada = document.createElement("img");
+    const nombre = document.createElement("h3");
+    const categoria = document.createElement("p");
+    const anio = document.createElement("p");
+    const director = document.createElement("p");
+    const actores = document.createElement("p");
+    const descripcion = document.createElement("p");
+
+    // Clase y data attributes (usando dataset)
+    articulo.classList.add("tarjeta");
+    articulo.dataset.id = pelicula.id;
+    articulo.dataset.nombre = pelicula.nombre;
+    articulo.dataset.categoria = pelicula.categoria;
+    articulo.dataset.valor = pelicula.valor; // o el campo que corresponda al "valor"
+
+    portada.src = "../" + pelicula.portada;
+    portada.alt = pelicula.nombre;
+
+    nombre.textContent = pelicula.nombre;
+    categoria.textContent = "Categoría: " + pelicula.categoria;
+    anio.textContent = "Año: " + pelicula.anio_estreno;
+    director.textContent = "Director: " + pelicula.director;
+    actores.textContent = "Actores: " + pelicula.actores.join(", ");
+    descripcion.textContent = "Descripción: " + pelicula.descripcion;
+
+    articulo.append(portada, nombre, categoria, anio, director, actores, descripcion);
+    contenedor.append(articulo);
+  }
+
+  actualizarContador();
+}
+Notas importantes:
+
+dataset.id → genera data-id
+dataset.nombre → genera data-nombre
+dataset.categoria → genera data-categoria
+dataset.valor → genera data-valor
+
+Si el campo del objeto no se llama exactamente valor, cámbialo por el nombre real de la propiedad (por ejemplo pelicula.precio, pelicula.puntuacion, etc.).
