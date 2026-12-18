@@ -1,6 +1,6 @@
 function pintarTarjetas(lista) {
   const contenedor = document.getElementById("catalogo");
-  contenedor.innerHTML = "";
+  contenedor.textContent = "";
 
   lista.forEach(function(pelicula) {
     const tarjeta = document.createElement("article");
@@ -8,6 +8,7 @@ function pintarTarjetas(lista) {
     tarjeta.dataset.id = pelicula.id;
     tarjeta.dataset.nombre = pelicula.nombre;
     tarjeta.dataset.categoria = pelicula.categoria;
+    tarjeta.dataset.valor = pelicula.anio_estreno;
 
     const nombre = document.createElement("h3");
     nombre.textContent = pelicula.nombre;
@@ -22,7 +23,7 @@ function pintarTarjetas(lista) {
     categoria.textContent = pelicula.categoria;
 
     const actores = document.createElement("p");
-    actores.textContent = pelicula.actores; 
+    actores.textContent = pelicula.actores.join(", "); 
 
     const portada = document.createElement("img");
     portada.src = pelicula.portada; 
@@ -34,4 +35,6 @@ function pintarTarjetas(lista) {
     tarjeta.append(portada, nombre, director, anio, categoria, actores, descripcion);
     contenedor.append(tarjeta);
   });
+
+  actualizarContador();
 }

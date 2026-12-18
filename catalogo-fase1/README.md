@@ -23,8 +23,7 @@ Navegadores probados y diferencias encontradas:
 ## Uso de IA
 
 | Alumno | Herramientas | Para qué |
-| --- | --- | --- |
-| | | |
+| Josué | Claude Code | Buscar y descargar portadas de las peliculas |
 
 Conversaciones principales: carpeta `ia/`.
 
