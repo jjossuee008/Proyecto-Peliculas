@@ -11,7 +11,6 @@
 function pintarTarjetas(lista) {
   const contenedor = document.getElementById("catalogo");
 
-  // Limpiamos el contenedor por si se llama más de una vez
   contenedor.innerHTML = "";
 
   for (let i = 0; i < lista.length; i++) {
@@ -26,27 +25,22 @@ function pintarTarjetas(lista) {
     const descripcion = document.createElement("p");
 
     articulo.classList.add("tarjeta");
-    articulo.id = pelicula.id;
-    articulo.setAttribute("name", pelicula.nombre);
-    articulo.setAttribute("categoria", pelicula.categoria);
+    articulo.dataset.id = pelicula.id;
+    articulo.dataset.nombre = pelicula.nombre;
+    articulo.dataset.categoria = pelicula.categoria;
+    articulo.dataset.valor = pelicula.valor;
 
     portada.src = "../" + pelicula.portada;
     portada.alt = pelicula.nombre;
 
     nombre.textContent = pelicula.nombre;
-
     categoria.textContent = "Categoría: " + pelicula.categoria;
-
     anio.textContent = "Año: " + pelicula.anio_estreno;
-
     director.textContent = "Director: " + pelicula.director;
-
     actores.textContent = "Actores: " + pelicula.actores.join(", ");
-
     descripcion.textContent = "Descripción: " + pelicula.descripcion;
 
     articulo.append(portada, nombre, categoria, anio, director, actores, descripcion);
-
     contenedor.append(articulo);
   }
 }
