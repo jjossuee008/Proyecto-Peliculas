@@ -30,7 +30,7 @@ function pintarTarjetas(lista) {
     articulo.dataset.categoria = pelicula.categoria;
     articulo.dataset.valor = pelicula.valor;
 
-    portada.src = "../" + pelicula.portada;
+    portada.src = "img/" + pelicula.portada;
     portada.alt = pelicula.nombre;
 
     nombre.textContent = pelicula.nombre;
